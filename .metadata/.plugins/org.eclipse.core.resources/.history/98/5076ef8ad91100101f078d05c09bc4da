@@ -1,0 +1,82 @@
+package com.dada.model;
+
+import java.util.Objects;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="customers")
+public class Customer
+{
+	@Id
+	private int custId;
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(custAdd, custId, custName);
+	}
+
+	
+	@Column
+	private String custName;
+	
+	@Column
+	private String custAdd;
+
+	public int getCustId() {
+		return custId;
+	}
+
+	public void setCustId(int custId) {
+		this.custId = custId;
+	}
+
+	public String getCustName() {
+		return custName;
+	}
+
+	public void setCustName(String custName) {
+		this.custName = custName;
+	}
+
+	public String getCustAdd() {
+		return custAdd;
+	}
+
+	public void setCustAdd(String custAdd) {
+		this.custAdd = custAdd;
+	}
+
+	public Customer()
+	{
+		super();
+	}
+
+	public Customer(int custId, String custName, String custAdd) 
+	{
+		super();
+		this.custId = custId;
+		this.custName = custName;
+		this.custAdd = custAdd;
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Customer other = (Customer) obj;
+		return Objects.equals(custAdd, other.custAdd) && custId == other.custId
+				&& Objects.equals(custName, other.custName);
+	}
+
+	
+	
+	
+}

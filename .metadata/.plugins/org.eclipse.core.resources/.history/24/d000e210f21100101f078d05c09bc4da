@@ -1,0 +1,18 @@
+server:
+  port: 9090
+  address: 
+  error:
+   include-message: always
+
+spring:
+ datasource:
+  driver-class-name: com.mysql.cj.jdbc.Driver
+  url : jdbc:mysql://localhost:3306/demo
+  username: root
+  password: root
+
+  jpa:
+   hibernate:
+    ddl-auto: update
+   generate-ddl: true
+   show-sql: true
